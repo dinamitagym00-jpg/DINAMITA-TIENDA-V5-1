@@ -1,0 +1,145 @@
+<div class="dp-section">
+  <div class="dp-card">
+    <div class="dp-cardHeader">
+      <h2>Panel Página (Web + Catálogo)</h2>
+      <div class="dp-muted">Administra productos, variantes, banners y envío para tu página.</div>
+    </div>
+
+    <div class="dp-row" style="gap:10px; flex-wrap:wrap; margin-top:10px">
+      <button class="dp-btn" data-tab="productos">Productos</button>
+      <button class="dp-btn" data-tab="categorias">Categorías</button>
+      <button class="dp-btn" data-tab="banners">Banners</button>
+      <button class="dp-btn" data-tab="envio">Envío</button>
+      <button class="dp-btn" data-tab="pedidos">Pedidos</button>
+      <a class="dp-btn" href="./tienda/index.html" target="_blank" rel="noopener">Abrir Tienda</a>
+    </div>
+
+    <div style="margin-top:14px" id="paginaStatus" class="dp-muted"></div>
+
+    <div id="tab-productos" class="dp-tab">
+      <div class="dp-grid2">
+        <div class="dp-cardInner">
+          <h3>Nuevo / Editar producto</h3>
+          <div class="dp-grid2">
+            <input id="p_id" placeholder="ID (vacío = nuevo)" />
+            <input id="p_name" placeholder="Nombre" />
+            <input id="p_brand" placeholder="Marca" />
+            <select id="p_category"></select>
+            <input id="p_price" placeholder="Precio" type="number" step="0.01"/>
+            <input id="p_cost" placeholder="Costo (opcional)" type="number" step="0.01"/>
+          </div>
+          <textarea id="p_desc" placeholder="Descripción" style="margin-top:10px"></textarea>
+          <div class="dp-grid2" style="margin-top:10px">
+            <input id="p_images" placeholder="Fotos (URLs separadas por coma)" />
+            <input id="p_tags" placeholder="Tags (separadas por coma)" />
+          </div>
+          <div class="dp-row" style="margin-top:10px; gap:10px; flex-wrap:wrap;">
+            <label class="dp-check"><input id="p_active" type="checkbox" checked/> Activo</label>
+            <label class="dp-check"><input id="p_top" type="checkbox"/> Top vendido</label>
+          </div>
+
+          <hr/>
+
+          <h3>Variantes</h3>
+          <div class="dp-muted">Ejemplo: Opción 1 = Color, Opción 2 = Talla</div>
+          <div class="dp-grid2" style="margin-top:8px">
+            <input id="v_opt1" placeholder="Nombre opción 1 (Color)" />
+            <input id="v_opt2" placeholder="Nombre opción 2 (Talla)" />
+          </div>
+
+          <div class="dp-row" style="margin-top:10px; gap:10px; flex-wrap:wrap;">
+            <input id="v_value1" placeholder="Valor opción 1 (Negro)" />
+            <input id="v_value2" placeholder="Valor opción 2 (M)" />
+            <input id="v_sku" placeholder="SKU (opcional)" />
+            <input id="v_price" placeholder="Precio variante (opcional)" type="number" step="0.01"/>
+            <input id="v_stock" placeholder="Stock" type="number" step="1"/>
+            <button class="dp-btn" id="v_add">Agregar variante</button>
+          </div>
+
+          <div class="dp-cardInner" style="margin-top:10px">
+            <div class="dp-muted">Variantes actuales:</div>
+            <div id="v_list" class="dp-list"></div>
+          </div>
+
+          <div class="dp-row" style="margin-top:12px; gap:10px; flex-wrap:wrap;">
+            <button class="dp-btn" id="p_save">Guardar producto</button>
+            <button class="dp-btn dp-btnGhost" id="p_clear">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="dp-cardInner">
+          <h3>Lista de productos</h3>
+          <div class="dp-row" style="gap:10px; margin:8px 0">
+            <input id="p_search" placeholder="Buscar..." />
+            <button class="dp-btn" id="p_reload">Recargar</button>
+          </div>
+          <div id="p_list" class="dp-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-categorias" class="dp-tab" style="display:none">
+      <div class="dp-grid2">
+        <div class="dp-cardInner">
+          <h3>Nueva categoría</h3>
+          <input id="c_name" placeholder="Nombre (Suplementos, Accesorios, Ropa)" />
+          <div class="dp-row" style="gap:10px; margin-top:10px">
+            <label class="dp-check"><input id="c_active" type="checkbox" checked/> Activa</label>
+            <button class="dp-btn" id="c_add">Agregar</button>
+          </div>
+          <div class="dp-muted" style="margin-top:10px">Tip: crea 3: Suplementos / Accesorios / Ropa</div>
+        </div>
+        <div class="dp-cardInner">
+          <h3>Categorías</h3>
+          <div id="c_list" class="dp-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-banners" class="dp-tab" style="display:none">
+      <div class="dp-grid2">
+        <div class="dp-cardInner">
+          <h3>Nuevo banner</h3>
+          <input id="b_title" placeholder="Título" />
+          <input id="b_sub" placeholder="Subtítulo (opcional)" style="margin-top:8px"/>
+          <input id="b_img" placeholder="URL imagen" style="margin-top:8px"/>
+          <input id="b_link" placeholder="Link (opcional)" style="margin-top:8px"/>
+          <div class="dp-row" style="gap:10px; margin-top:10px">
+            <label class="dp-check"><input id="b_active" type="checkbox" checked/> Activo</label>
+            <button class="dp-btn" id="b_add">Agregar</button>
+          </div>
+        </div>
+        <div class="dp-cardInner">
+          <h3>Banners</h3>
+          <div id="b_list" class="dp-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-envio" class="dp-tab" style="display:none">
+      <div class="dp-grid2">
+        <div class="dp-cardInner">
+          <h3>Zonas</h3>
+          <div class="dp-muted">Estado de México / CDMX / Zona Metropolitana</div>
+          <div id="z_list" class="dp-list" style="margin-top:10px"></div>
+        </div>
+        <div class="dp-cardInner">
+          <h3>Transportadoras</h3>
+          <div class="dp-muted">DHL / Estafeta / UPS</div>
+          <div id="t_list" class="dp-list" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pedidos" class="dp-tab" style="display:none">
+      <div class="dp-cardInner">
+        <div class="dp-row" style="gap:10px; margin-bottom:10px">
+          <button class="dp-btn" id="o_reload">Recargar</button>
+          <span class="dp-muted">Pedidos enviados desde el carrito WhatsApp.</span>
+        </div>
+        <div id="o_list" class="dp-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>

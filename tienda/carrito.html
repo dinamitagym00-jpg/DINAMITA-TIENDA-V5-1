@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrito | Dinamita Accesorios</title>
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./store.css"/>
+</head>
+<body>
+  <div class="header">
+    <div class="wrap">
+      <div class="row">
+        <a class="btn ghost" href="./index.html">← Seguir comprando</a>
+        <a class="btn" id="waTop" href="#">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:16px">
+    <div class="row" style="align-items:flex-end; margin-bottom:10px">
+      <div>
+        <h1 class="h1">Carrito</h1>
+        <div class="muted" id="sub">Revisa tu pedido antes de enviarlo por WhatsApp.</div>
+      </div>
+      <div class="price" id="total">$0</div>
+    </div>
+
+    <div class="card">
+      <div class="p" id="items"></div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="card">
+      <div class="p">
+        <h2 class="h1" style="font-size:16px">Datos para el pedido</h2>
+        <div class="muted">El costo de envío se confirma por WhatsApp según zona y transportadora.</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px">
+          <input id="custName" placeholder="Nombre" />
+          <input id="custPhone" placeholder="Teléfono" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px">
+          <select id="delivery" class="select">
+            <option value="pickup">Recoger en tienda</option>
+            <option value="shipping">Envío</option>
+          </select>
+          <select id="zone" class="select" disabled>
+            <option value="">Zona</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px">
+          <select id="carrier" class="select" disabled>
+            <option value="">Transportadora</option>
+          </select>
+          <input id="address" placeholder="Dirección o referencia (si envío)" disabled />
+        </div>
+
+        <textarea id="notes" placeholder="Notas (opcional)" style="margin-top:10px"></textarea>
+
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+          <button class="btn" id="send">Enviar pedido por WhatsApp</button>
+          <button class="btn ghost" id="clear">Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Al enviar, se genera un folio y se guarda el pedido para que lo veas en el panel.</div>
+  </div>
+
+<script type="module" src="./carrito.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Blue override (ensures this TPV looks different from the red one) */
+:root{
+  --dp-red: #007AFF; /* reuse variable name but make it blue */
+}
+#menu, aside#menu, .dp-menuTop, .dp-nav, nav, .navbar{
+  background:#0B1B33 !important;
+}
+.dp-navBtn, .dp-btn, button, .btn, .btn-primary, .button-primary{
+  background:#007AFF !important;
+  border-color:#007AFF !important;
+}
+.dp-navBtn.active, .dp-navBtn.isActive, .dp-navBtn:hover{
+  background:#0066CC !important;
+}
+.dp-pill, .dp-badge{
+  background:#007AFF !important;
+}
+
+/* Fix: ensure button labels are visible */
+.dp-navBtn, .dp-btn, button, .btn, .btn-primary, .button-primary,
+input[type="button"], input[type="submit"], .dp-actionBtn, .dp-smallBtn{
+  color:#FFFFFF !important;
+  text-shadow: none !important;
+}
+
+/* Some buttons in the app use <a> tags styled as buttons */
+.dp-navBtn a, .dp-btn a, a.btn, a.dp-btn{
+  color:#FFFFFF !important;
+}
+
+/* If any rule sets text to transparent or same as bg, override it */
+.dp-navBtn *, .dp-btn *, button *{
+  color:#FFFFFF !important;
+}
+
+/* Disabled state still readable */
+button:disabled, .btn:disabled, .dp-btn:disabled{
+  opacity: .65 !important;
+  color:#FFFFFF !important;
+}
+
+/* Slightly darker hover for clarity */
+button:hover, .btn:hover, .dp-btn:hover, .dp-navBtn:hover{
+  filter: brightness(0.95);
+}
